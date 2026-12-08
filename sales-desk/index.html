@@ -1,45 +1,479 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lalithaa Sales Desk</title>
+<base target="_blank">
 <meta name="theme-color" content="#2F6F62">
-<meta name="description" content="Showroom sales, staff targets, reports and AI – Lalithaa Jewellery Mart">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Lalithaa Sales Desk</title>
+<script>window.SALES_API='https://script.google.com/macros/s/AKfycbxv02UcLPjoCByNLVo05awxtl0PD9yejFzCp-EfU056OjnWt_V7Dd1zvJarC6qUoj3v/exec';</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <style>
-html,body{margin:0;height:100%;background:#F6F8F7;font-family:"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}
-#app.on{opacity:1}
-#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#2F6F62;text-align:center;padding:20px}
-#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(47,111,98,.25)}
-#splash h1{margin:0;font-size:20px}#splash h1 span{color:#C9A24B}
-.dot{width:26px;height:26px;border:3px solid #DCEFEA;border-top-color:#3E8C7C;border-radius:50%;animation:r 1s linear infinite}
-@keyframes r{to{transform:rotate(360deg)}}
-#help{display:none;font-size:14px;color:#4F625D;max-width:340px}
-#help a{display:inline-block;margin-top:10px;background:#3E8C7C;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
-#install{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#C9A24B;color:#fff;border:0;padding:12px 18px;border-radius:24px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
+:root{--bg:#F6F8F7;--card:#FFFFFF;--ink:#23332F;--mute:#6B7C77;--line:#E1E9E6;--pri:#3E8C7C;--pri2:#E3F1ED;--gold:#C9A24B;--gold2:#FBF4E2;--ok:#2E9E6A;--okb:#E2F5EA;--warn:#C98A12;--warnb:#FFF3D6;--bad:#C9524B;--badb:#FCE6E4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--pri);margin-right:auto}
+.brand span{color:var(--gold)}
+header select,header input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:55px;z-index:19}
+nav button{flex:0 0 auto;border:0;background:transparent;padding:8px 12px;border-radius:18px;color:var(--mute);font-weight:600;cursor:pointer;font-size:13px}
+nav button.on{background:var(--pri2);color:var(--pri)}
+main{padding:14px;max-width:1200px;margin:0 auto}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:210px 1fr;grid-template-rows:auto 1fr}
+  header{grid-column:1/3}
+  nav{flex-direction:column;position:sticky;top:56px;height:calc(100vh - 56px);border-right:1px solid var(--line);border-bottom:0;padding:12px}
+  nav button{text-align:left;border-radius:8px}
+  main{width:100%}
+}
+h2{font-size:18px;margin:4px 0 12px}
+h3{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.kpi .l{color:var(--mute);font-size:12px}
+.kpi .v{font-size:20px;font-weight:700;margin:4px 0}
+.kpi .s{font-size:12px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--pri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 140px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:70px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri2);border-color:var(--pri)}
+.btn{border:0;background:var(--pri);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;flex:0 0 auto}
+.btn.alt{background:var(--pri2);color:var(--pri)}
+.btn.gold{background:var(--gold2);color:#8A6A1F}
+.btn.red{background:var(--badb);color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.5}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--pri2);color:var(--pri);font-weight:600;position:sticky;top:0}
+td.n,th.n{text-align:right}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#FAFCFB}
+td input{padding:5px 6px;min-width:80px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.ok{background:var(--okb);color:var(--ok)}.warn{background:var(--warnb);color:var(--warn)}.bad{background:var(--badb);color:var(--bad)}.mute{color:var(--mute)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);position:relative}
+.chart div{flex:1;background:var(--pri);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.chart div.lo{background:#E6A39E}.chart div.mid{background:#E8C26A}
+.chart .t{position:absolute;left:0;right:0;border-top:2px dashed var(--gold)}
+.sec{font-weight:700;color:var(--pri);margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.fgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.35);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal.hidden{display:none}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:16px}}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#23332F;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90%}
+#toast.err{background:var(--bad)}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:260px;max-height:60vh;overflow:auto;padding:4px}
+.msg{padding:10px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;line-height:1.45}
+.msg.u{align-self:flex-end;background:var(--pri);color:#fff}
+.msg.a{align-self:flex-start;background:var(--pri2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 10px;font-size:12px;cursor:pointer}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--pri2);border-top-color:var(--pri);border-radius:50%;animation:s 1s linear infinite;vertical-align:middle}
+@keyframes s{to{transform:rotate(360deg)}}
+.list a{color:var(--pri)}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><h1>Lalithaa <span>Sales Desk</span></h1><div class="dot"></div>
-<div id="help">Taking long? You may need to sign in to Google first.<br><a id="signin" target="_blank" rel="noopener">Sign in &amp; open</a><br><small>After signing in, come back and reopen the app.</small></div></div>
-<iframe id="app" title="Lalithaa Sales Desk" allow="clipboard-write"></iframe>
-<button id="install">⬇ Install Sales Desk</button>
+<header>
+  <div class="brand">Lalithaa <span>Sales Desk</span></div>
+  <select id="branch" title="Branch"></select>
+  <input type="month" id="month" title="Month">
+  <span id="live" class="pill ok" title="Updates automatically">● Live</span>
+</header>
+<nav id="nav"></nav>
+<main id="view"><div class="card"><span class="spin"></span> Loading…</div></main>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeM()"><div class="sheet" id="mbody"></div></div>
+<div id="toast"></div>
 <script>
-const APP_URL='https://script.google.com/macros/s/AKfycbx3fe2h0shlVi427vnlEkZSJ1F_tVB2Dra6Ob92wgBK_VZyn3Mw2sHI_5xJqqeCWkKO/exec';
-const f=document.getElementById('app');
-document.getElementById('signin').href=APP_URL;
-f.onload=()=>{f.classList.add('on');document.getElementById('splash').style.display='none';};
-f.src=APP_URL;
-setTimeout(()=>{if(!f.classList.contains('on'))document.getElementById('help').style.display='block';},15000);
+const S={boot:null,branch:'',month:'',view:'dash',chat:[]};
+const $=s=>document.querySelector(s);
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=(x,d=2)=>{if(x===''||x==null||isNaN(x))return '';return Number(x).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:0});};
+const P=x=>(x===''||x==null||isNaN(x))?'':(x*100).toFixed(1)+'%';
+const pill=x=>x===''||x==null?'':`<span class="pill ${x>=1?'ok':x>=.75?'warn':'bad'}">${P(x)}</span>`;
+const API_URL=window.SALES_API||'';
+function isGas(){return typeof google!=='undefined'&&google.script&&google.script.run;}
+function getPin(){return localStorage.getItem('sdPin')||'';}
+function askPin(msg){return new Promise(res=>{const o=document.createElement('div');o.id='pinbox';o.style.cssText='position:fixed;inset:0;background:#F6F8F7;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';o.innerHTML=`<div class="card" style="max-width:320px;width:100%;text-align:center"><img src="icon-192.png" style="width:72px;border-radius:16px" onerror="this.remove()"><h3>Lalithaa Sales Desk</h3><div class="hint">${msg||'Enter your app PIN'}</div><input id="pinin" type="password" inputmode="numeric" style="text-align:center;font-size:20px;margin:10px 0"><button class="btn" id="pinok" style="width:100%">Open</button></div>`;document.body.appendChild(o);const go=()=>{const v=$('#pinin').value.trim();if(!v)return;localStorage.setItem('sdPin',v);o.remove();res(v);};$('#pinok').onclick=go;$('#pinin').onkeydown=e=>{if(e.key==='Enter')go();};$('#pinin').focus();});}
+let pinWait=null;
+async function apiCall(fn,a){
+  if(isGas())return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+  if(!getPin()){pinWait=pinWait||askPin();await pinWait;pinWait=null;}
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin:getPin(),fn,args:a})});
+  const j=await r.json();
+  if(!j.ok){if(j.error==='BADPIN'){localStorage.removeItem('sdPin');pinWait=pinWait||askPin('Wrong PIN, try again');await pinWait;pinWait=null;return apiCall(fn,a);}throw new Error(j.error);}
+  return j.result;
+}
+function run(fn,...a){return apiCall(fn,a).catch(e=>{toast(e.message||String(e),1);throw e;});}
+function toast(t,err){const e=$('#toast');e.textContent=t;e.className=err?'err':'';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',err?6000:2500);}
+function openM(h){$('#mbody').innerHTML=h;$('#modal').classList.remove('hidden');}
+function closeM(){$('#modal').classList.add('hidden');}
+function busy(el,on,txt){if(!el)return;if(on){el._t=el.innerHTML;el.disabled=true;el.innerHTML='<span class="spin"></span> '+(txt||'Working…');}else{el.disabled=false;el.innerHTML=el._t;}}
+const VIEWS=[['dash','🏠 Dashboard'],['daily','📅 Daily Sale'],['indiv','👤 Staff Sale'],['upload','📤 Upload'],['reports','📊 Reports'],['shuffle','🔄 Shuffling'],['staff','👥 Staff'],['targets','🎯 Targets'],['ai','✨ AI Assistant'],['more','⚙️ Settings']];
+function nav(){ $('#nav').innerHTML=VIEWS.map(v=>`<button class="${S.view===v[0]?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join(''); }
+function go(v){S.view=v;nav();window.scrollTo(0,0);render();}
+function wd(){return ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];}
+function groups(){return S.boot.groups.filter(g=>g.Branch==S.branch);}
+function counters(){return [].concat(...groups().map(g=>String(g.Counters).split(',').map(c=>c.trim()).filter(Boolean)));}
+function staff(all){return S.boot.staff.filter(s=>s.Branch==S.branch&&(all||s.Status!=='Inactive'));}
+function dayDefault(){const t=S.boot.today;return t.slice(0,7)===S.month?t:S.month+'-01';}
+
+async function init(){
+  S.boot=await run('apiBootstrap');
+  const st=S.boot.settings;
+  S.branch=st.DefaultBranch||(S.boot.branches[0]||{}).Code;
+  S.month=S.boot.today.slice(0,7);
+  fillBranch();
+  $('#month').value=S.month;
+  $('#month').onchange=e=>{S.month=e.target.value;render();};
+  $('#branch').onchange=e=>{S.branch=e.target.value;render();};
+  nav();render();
+  setInterval(liveTick,30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveTick(true);});
+}
+let lastStamp=null,ticking=false;
+async function liveTick(force){
+  if(ticking||document.hidden)return;ticking=true;
+  try{
+    const st=await apiCall('apiStamp',[]);
+    const live=$('#live');live.className='pill ok';live.textContent='● Live '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    if(lastStamp!==null&&st!==lastStamp){
+      const editing=!$('#modal').classList.contains('hidden')||['daily','indiv','ai','shuffle','more'].includes(S.view)&&document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if(!editing){S.boot=await run('apiBootstrap');fillBranch();if(['dash','staff','upload','targets'].includes(S.view))render(true);toast('Updated with new data');}
+    }
+    lastStamp=st;
+  }catch(e){const live=$('#live');live.className='pill warn';live.textContent='● Offline';}
+  finally{ticking=false;}
+}
+function fillBranch(){$('#branch').innerHTML=S.boot.branches.map(b=>`<option value="${esc(b.Code)}" ${b.Code==S.branch?'selected':''}>${esc(b.Name)}</option>`).join('');}
+async function reboot(){S.boot=await run('apiBootstrap');fillBranch();}
+function render(silent){({dash,daily,indiv,upload,reports,shuffle,staffV,targets,ai,more}[S.view==='staff'?'staffV':S.view])(silent);}
+const V=h=>$('#view').innerHTML=h;
+const L='<div class="card"><span class="spin"></span> Loading…</div>';
+
+/* ---------- Dashboard ---------- */
+async function dash(silent){
+  if(silent!==true)V(L);
+  const d=await run('apiDashboard',S.month,S.branch);
+  const unit={GOLD:'g',DIA_CTS:'ct',SILVER:'g',ACPL:'₹',MONTHLY_SCHEME:'₹',FIXED_SCHEME:'₹'};
+  const k=d.metrics.map(m=>`<div class="card kpi"><div class="l">${esc(m.label)}</div><div class="v">${N(m.ach,m.key==='DIA_CTS'?2:1)}</div>
+   <div class="s">of ${N(m.target,0)} ${unit[m.key]||''} · ${P(m.pct)}</div><div class="bar"><i style="width:${Math.min(100,m.pct*100)}%"></i></div>
+   ${d.elapsed&&d.elapsed<d.days?`<div class="s" style="margin-top:6px">Need ${N(m.reqPerDay,m.key==='DIA_CTS'?2:0)}/day · to-date ${pill(m.pctToDate)}</div>`:''}</div>`).join('');
+  const max=Math.max(...d.series.map(x=>x.gold||0),d.series[0]?d.series[0].target:0,1);
+  const tg=d.series[0]?d.series[0].target:0;
+  const bars=d.series.map(x=>{const r=tg?(x.gold||0)/tg:1;return `<div title="${x.date}: ${N(x.gold)} g" class="${x.gold==null?'':r<.75?'lo':r<1?'mid':''}" style="height:${(x.gold||0)/max*100}%"></div>`}).join('');
+  const gr=d.groups.map(g=>`<tr><td>${esc(g.name)}</td><td class="n">${g.members}</td><td class="n">${N(g.target,0)}</td><td class="n">${N(g.ach)}</td><td class="n">${pill(g.pct)}</td></tr>`).join('');
+  const lst=a=>a.map(p=>`<tr><td>${esc(p.name)}<div class="mute" style="font-size:11px">${esc(p.counter)}</div></td><td class="n">${N(p.a)} / ${N(p.t,0)}</td><td class="n">${pill(p.p)}</td></tr>`).join('')||'<tr><td class="mute">No staff sales yet</td></tr>';
+  V(`<h2>${monthName(S.month)} · ${esc(bname())}</h2>
+  <div class="hint" style="margin:-6px 0 10px">Day ${d.elapsed} of ${d.days}${d.lastEntry?` · last entry ${fmtD(d.lastEntry)}`:' · no entries yet'}</div>
+  <div class="grid">${k}
+   <div class="card kpi"><div class="l">Bills · Walk-ins</div><div class="v">${N(d.bills,0)} · ${N(d.walkins,0)}</div><div class="s">Conversion ${P(d.conversion)}</div></div>
+   <div class="card kpi"><div class="l">Gold amount · Ticket size</div><div class="v">₹${N(d.gAmt,0)}</div><div class="s">Ticket ₹${N(d.ticket,0)} · OG ${N(d.og)} g</div></div></div>
+  <div class="card"><h3>Daily gold sale vs target (${N(tg,0)} g/day)</h3><div class="chart">${bars}<span class="t" style="bottom:${tg/max*100}%"></span></div></div>
+  <div class="card"><h3>Counter-wise achievement</h3><div class="tbl"><table><tr><th>Counter group</th><th class="n">Staff</th><th class="n">Target g</th><th class="n">Achieved g</th><th class="n">%</th></tr>${gr}</table></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+   <div class="card"><h3>🏆 Top 5 staff</h3><table>${lst(d.top)}</table></div>
+   <div class="card"><h3>⚠️ Need support</h3><table>${lst(d.bottom)}</table></div></div>`);
+}
+function bname(){const b=S.boot.branches.find(x=>x.Code==S.branch);return b?b.Name:S.branch;}
+function monthName(m){return new Date(m+'-01T00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});}
+function fmtD(d){if(!d)return '';const p=String(d).split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:d;}
+
+/* ---------- Daily sale ---------- */
+async function daily(date){
+  date=date||S.dailyDate||dayDefault(); S.dailyDate=date;
+  V(L);
+  const vals=await run('apiGetDaily',date,S.branch);
+  const F=S.boot.fields.filter(f=>f.Active!=='No');
+  const cats=[...new Set(F.map(f=>f.Category||'Other'))];
+  const body=cats.map(c=>`<div class="sec">${esc(c)}</div><div class="fgrid">${F.filter(f=>(f.Category||'Other')===c).map(f=>`<div><label>${esc(f.Label)}${f.Unit&&f.Unit!=='text'?' ('+esc(f.Unit)+')':''}</label><input data-k="${esc(f.Key)}" ${f.Unit==='text'?'':'inputmode="decimal"'} value="${esc(vals[f.Key]==null?'':vals[f.Key])}"></div>`).join('')}</div>`).join('');
+  V(`<h2>Daily Sale Report</h2>
+  <div class="card"><div class="row"><div><label>Date</label><input type="date" id="dd" value="${date}" onchange="daily(this.value)"></div>
+   <button class="btn alt" onclick="shiftDay(-1)">◀ Prev</button><button class="btn alt" onclick="shiftDay(1)">Next ▶</button>
+   <button class="btn gold" onclick="quickUpload('daily')">📷 Photo / file</button></div>
+   <div class="hint">Enter values manually, or attach the daily report photo or Excel and it fills in automatically.</div></div>
+  <div class="card">${body}
+   <div class="row" style="margin-top:14px"><button class="btn" id="sv" onclick="saveDaily()">Save day</button><button class="btn red" onclick="delDaily()">Delete day</button><button class="btn alt" onclick="dlReport('daily',{date:'${date}'})">Download day report</button></div></div>`);
+}
+function shiftDay(n){const d=new Date(S.dailyDate+'T00:00');d.setDate(d.getDate()+n);daily(ymd(d));}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+async function saveDaily(){const o={};document.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.value.trim());const b=$('#sv');busy(b,1,'Saving…');try{const n=await run('apiSaveDaily',S.dailyDate,S.branch,o);toast('Saved '+n+' values');}finally{busy(b,0);}}
+async function delDaily(){if(!confirm('Delete all values for '+fmtD(S.dailyDate)+'?'))return;await run('apiDeleteDaily',S.dailyDate,S.branch);toast('Deleted');daily();}
+
+/* ---------- Staff (individual) sale ---------- */
+async function indiv(date){
+  date=date||S.indDate||dayDefault();S.indDate=date;
+  V(L);
+  const rows=await run('apiGetIndividual',date,S.branch);
+  S.indRows=rows;
+  const gs=[...new Set(rows.map(r=>r.group||'Other'))];
+  const t=gs.map(g=>`<tr><td colspan="7" style="background:var(--gold2);font-weight:700;color:#8A6A1F">${esc(g)}</td></tr>`+rows.map((r,i)=>(r.group||'Other')!==g?'':`<tr>
+    <td>${esc(r.name)}<div class="mute" style="font-size:11px">${esc(r.empId)} · ${esc(r.counter)}</div></td>
+    <td class="n">${r.dayTarget==='W/O'?'<span class="pill warn">W/O</span>':N(r.dayTarget)}</td>
+    <td><input data-i="${i}" data-f="gold" inputmode="decimal" value="${esc(r.gold)}"></td>
+    <td><input data-i="${i}" data-f="scheme" inputmode="decimal" value="${esc(r.scheme)}"></td>
+    <td><input data-i="${i}" data-f="diamond" inputmode="decimal" value="${esc(r.diamond)}"></td>
+    <td class="n">${N(r.mtd)} / ${N(r.monthTarget,0)}</td><td class="n">${r.monthTarget?pill(r.mtd/r.monthTarget):''}</td></tr>`).join('')).join('');
+  V(`<h2>Individual Staff Sale</h2>
+  <div class="card"><div class="row"><div><label>Date</label><input type="date" value="${date}" onchange="indiv(this.value)"></div>
+  <button class="btn gold" onclick="quickUpload('individual')">📷 Photo / file</button><button class="btn alt" onclick="perfView()">Month performance</button></div></div>
+  <div class="card"><div class="tbl"><table><tr><th>Staff</th><th class="n">Day target g</th><th>Gold g</th><th>Scheme ₹</th><th>Diamond ct</th><th class="n">Month g</th><th class="n">%</th></tr>${t}</table></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="si" onclick="saveInd()">Save all</button><button class="btn alt" onclick="dlReport('individual',{mode:'day',date:'${date}'})">Download day report</button></div></div>`);
+}
+async function saveInd(){
+  const rows=S.indRows.map(r=>({date:S.indDate,empId:r.empId,name:r.name,gold:'',scheme:'',diamond:''}));
+  document.querySelectorAll('[data-i]').forEach(i=>rows[+i.dataset.i][i.dataset.f]=i.value.trim());
+  const b=$('#si');busy(b,1,'Saving…');try{const r=await run('apiSaveIndividual',rows,S.branch);toast('Saved '+r.saved+' entries');indiv();}finally{busy(b,0);}
+}
+async function perfView(){
+  V(L);const p=await run('apiPerformance',S.month,S.branch);
+  p.sort((a,b)=>b.pGold-a.pGold);
+  V(`<h2>Staff performance · ${monthName(S.month)}</h2><div class="card"><button class="btn alt" onclick="indiv()">◀ Back to entry</button> <button class="btn alt" onclick="dlReport('ranking',{})">Download ranking</button></div>
+  <div class="card"><div class="tbl"><table><tr><th>#</th><th>Staff</th><th>Counter</th><th class="n">Target g</th><th class="n">Sale g</th><th class="n">%</th><th class="n">Scheme ₹</th><th class="n">Diamond ct</th></tr>
+  ${p.filter(x=>x.tGold>0).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${esc(x.counter)}</td><td class="n">${N(x.tGold,0)}</td><td class="n">${N(x.aGold)}</td><td class="n">${pill(x.pGold)}</td><td class="n">${N(x.aScheme,0)} ${pill(x.pScheme)}</td><td class="n">${N(x.aDia)} ${pill(x.pDia)}</td></tr>`).join('')}</table></div></div>`);
+}
+
+/* ---------- Upload ---------- */
+function upForm(type){
+  return `<div class="row"><div><label>File type</label><select id="ut">
+   ${[['auto','Auto detect'],['daily','Daily sale report'],['individual','Individual sale report'],['shuffle','Employee shuffling'],['other','Other attachment (store only)']].map(o=>`<option value="${o[0]}" ${o[0]===type?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+   <div><label>Date (if not on the file)</label><input type="date" id="udt" value="${type==='daily'&&S.dailyDate?S.dailyDate:type==='individual'&&S.indDate?S.indDate:''}"></div></div>
+   <div style="margin-top:10px"><label>Photos, PDF, Excel or CSV – you can pick many at once</label><input type="file" id="uf" multiple accept="image/*,.pdf,.xlsx,.xls,.csv"></div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="ub" onclick="doUpload()">Upload & import</button></div><div id="ures" class="list" style="margin-top:10px"></div>`;
+}
+function quickUpload(type){openM(`<h3>Attach & import</h3>${upForm(type)}<div class="row" style="margin-top:10px"><button class="btn alt" onclick="closeM();render()">Close</button></div>`);}
+async function upload(silent){
+  if(silent!==true)V(L);const att=await run('apiList','Attachments',{Branch:S.branch});
+  att.sort((a,b)=>String(b.Uploaded).localeCompare(String(a.Uploaded)));
+  const l=S.boot.links;
+  V(`<h2>Upload & Import</h2><div class="card">${upForm('auto')}</div>
+  <div class="card"><h3>Google Drive auto-import folders</h3><div class="hint" style="margin:0 0 8px">Drop files in these folders from your phone or PC. The app picks them up every 15 minutes${S.boot.trigger?'':' (turn on Auto-import in Settings)'}.</div>
+  <div class="row"><a class="btn alt" href="${l.daily}" target="_blank">1. Daily sale</a><a class="btn alt" href="${l.individual}" target="_blank">2. Individual sale</a><a class="btn alt" href="${l.shuffle}" target="_blank">3. Shufflings</a><a class="btn alt" href="${l.other}" target="_blank">4. Attachments</a>
+  <button class="btn gold" id="ci" onclick="checkInbox()">Check folders now</button></div></div>
+  <div class="card"><h3>Import history</h3><div class="tbl"><table><tr><th>When</th><th>Type</th><th>File</th><th>Status</th><th>Details</th><th></th></tr>
+  ${att.slice(0,60).map(a=>`<tr><td>${esc(a.Uploaded)}</td><td>${esc(a.Type)}</td><td><a href="${esc(a.Url)}" target="_blank">${esc(a.FileName)}</a></td><td><span class="pill ${a.Status==='Error'?'bad':'ok'}">${esc(a.Status)}</span></td><td style="white-space:normal">${esc(a.Message)}</td><td><button class="btn sm red" onclick="delRow('Attachments','${a.ID}',upload)">✕</button></td></tr>`).join('')||'<tr><td class="mute">Nothing yet</td></tr>'}</table></div></div>`);
+}
+async function checkInbox(){const b=$('#ci');busy(b,1,'Checking…');try{const n=await run('apiCheckInbox');toast(n+' file(s) processed');upload();}finally{busy(b,0);}}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f);});}
+async function doUpload(){
+  const files=[...$('#uf').files];if(!files.length)return toast('Choose files first',1);
+  const type=$('#ut').value,dt=$('#udt').value,out=$('#ures'),b=$('#ub');busy(b,1,'Importing…');out.innerHTML='';
+  try{for(let i=0;i<files.length;i++){const f=files[i];
+    out.insertAdjacentHTML('beforeend',`<div id="u${i}"><span class="spin"></span> ${esc(f.name)}</div>`);
+    try{const data=await readFile(f);const r=await run('apiUpload',{name:f.name,mime:f.type,data},type,S.branch,dt);
+      $('#u'+i).innerHTML=`<span class="pill ${r.status==='Error'?'bad':'ok'}">${esc(r.status)}</span> <a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> – ${esc(r.message)}`;
+    }catch(e){$('#u'+i).innerHTML=`<span class="pill bad">Error</span> ${esc(f.name)} – ${esc(e.message||e)}`;}
+  }}finally{busy(b,0);}
+}
+
+/* ---------- Reports ---------- */
+function reports(){
+  const gopt=groups().map(g=>`<option>${esc(g.Name)}</option>`).join('');
+  const card=(t,d,k,extra)=>`<div class="card"><h3>${t}</h3><div class="hint" style="margin:-4px 0 10px">${d}</div>${extra||''}<div class="row"><button class="btn" onclick="dl('${k}',this)">Download</button></div><div class="out list"></div></div>`;
+  V(`<h2>Reports · ${monthName(S.month)}</h2>
+  <div class="card"><div class="row"><div><label>Format</label><select id="rf"><option value="xlsx">Excel (.xlsx)</option><option value="pdf">PDF</option><option value="gsheet">Google Sheet</option></select></div></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+  ${card('Monthly Sale Report','Same layout as your November report: Daily Sale Report, Footfall, Non Conversion, Fast 5 and Individual Performance.','monthly')}
+  ${card('Weekly Sale Report','Week 1–4 totals vs targets, plus staff week-wise gold sale.','weekly')}
+  ${card('Daily Sale Report','The day summary (like the daily photo) with targets, plus staff sale for the day.','daily',`<label>Date</label><input type="date" id="rd" value="${dayDefault()}" style="margin-bottom:10px">`)}
+  ${card('Individual Sale Report','Counter-wise Target vs Achievement (Sale, Scheme, Diamond) like your Ring & Bracelet sheet.','individual',`<div class="row" style="margin-bottom:10px"><div><label>Period</label><select id="rim"><option value="month">Month to date</option><option value="day">One day</option></select></div><div><label>Day</label><input type="date" id="rid" value="${dayDefault()}"></div><div><label>Counter</label><select id="rig"><option value="">All counters</option>${gopt}</select></div></div>`)}
+  ${card('Day-wise Counter Targets','Counter-wise targets and the 31-day Target / Achieved grid for every staff.','daywise')}
+  ${card('Staff Ranking','All staff ranked by gold achievement %.','ranking')}
+  ${card('Counter Shufflings','Full shuffle history with old and new week-offs, ready to sign.','shuffle')}
+  </div><div class="card"><a class="btn alt" href="${S.boot.links.reports}" target="_blank">Open Reports folder in Drive</a></div>`);
+}
+function dl(k,btn){
+  const p={};
+  if(k==='daily')p.date=$('#rd').value;
+  if(k==='individual'){p.mode=$('#rim').value;p.date=$('#rid').value;p.group=$('#rig').value;}
+  dlReport(k,p,btn);
+}
+async function dlReport(kind,p,btn){
+  p=Object.assign({branch:S.branch,month:(p.date||S.month).slice(0,7),format:($('#rf')||{}).value||'xlsx'},p);
+  if(!btn)toast('Preparing report…');busy(btn,1,'Preparing…');
+  try{const r=await run('apiReport',kind,p);
+    const h=`<div style="margin-top:8px">✅ <a href="${esc(r.download)}" target="_blank">Download ${esc(r.name)}</a> · <a href="${esc(r.url)}" target="_blank">Open in Drive</a></div>`;
+    if(btn)btn.closest('.card').querySelector('.out').innerHTML=h;else openM(`<h3>Report ready</h3>${h}<div class="row" style="margin-top:12px"><button class="btn alt" onclick="closeM()">Close</button></div>`);
+  }finally{busy(btn,0);}
+}
+
+/* ---------- Shuffle ---------- */
+async function shuffle(){
+  V(L);const st=await run('apiShuffleState',S.branch);
+  const sf=staff().slice().sort((a,b)=>String(a.Group).localeCompare(String(b.Group)));
+  V(`<h2>Counter Shuffling</h2>
+  <div class="card"><div class="grid"><div class="kpi"><div class="l">Last shuffle</div><div class="v">${esc(st.last?st.last.period:'–')}</div></div>
+  <div class="kpi"><div class="l">Next due</div><div class="v">${st.next?monthName(st.next):'–'}</div><div class="s">Every ${st.every} months</div></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="ps" onclick="propose()">✨ Propose new shuffle</button><button class="btn alt" onclick="dlReport('shuffle',{})">Download shuffle sheet</button><button class="btn alt" onclick="crud('Shuffles')">Edit history</button><button class="btn gold" onclick="quickUpload('shuffle')">📷 Import file</button></div>
+  <div class="hint">Proposal ranks staff by gold achievement over the last 2 months. Top performers move to higher-target counters, nobody repeats a counter from their last 3 shuffles, and fixed counters (e.g. Diamond) stay. You can change any row before applying.</div></div>
+  <div class="card" id="prop"><h3>Current counters</h3><div class="tbl"><table><tr><th>Staff</th><th>Group</th><th>Counter</th><th>Week off</th></tr>${sf.map(s=>`<tr><td>${esc(s.Name)}<div class="mute" style="font-size:11px">${esc(s.EmpID)}</div></td><td>${esc(s.Group)}</td><td>${esc(s.Counter)}</td><td>${esc(s.WeekOff)}</td></tr>`).join('')}</table></div></div>`);
+}
+async function propose(){
+  const b=$('#ps');busy(b,1,'Working…');
+  try{const rows=await run('apiProposeShuffle',S.branch,S.month);S.prop=rows;
+  const cs=counters();const d=new Date(S.month+'-01T00:00');
+  const lbl=d.getFullYear()+' '+d.toLocaleDateString('en-IN',{month:'short'});
+  $('#prop').innerHTML=`<h3>Proposed shuffle</h3><div class="row"><div><label>Period label</label><input id="pl" value="${lbl}"></div><div><label>Month</label><input type="month" id="po" value="${S.month}"></div></div>
+  <div class="tbl" style="margin-top:10px"><table><tr><th>Staff</th><th class="n">Ach %</th><th>Current</th><th>New counter</th><th>New week off</th><th>Reason</th></tr>
+  ${rows.map((r,i)=>`<tr><td>${esc(r.name)}</td><td class="n">${r.score==null?'<span class="mute">–</span>':pill(r.score)}</td><td>${esc(r.current)}</td>
+   <td><select data-p="${i}" data-f="proposed">${[...new Set(cs.concat([r.current,r.proposed]))].map(c=>`<option ${c===r.proposed?'selected':''}>${esc(c)}</option>`).join('')}</select></td>
+   <td><select data-p="${i}" data-f="newWeekOff">${wd().map(w=>`<option ${w.toLowerCase()===String(r.newWeekOff).toLowerCase()?'selected':''}>${w}</option>`).join('')}</select></td><td class="mute" style="white-space:normal">${esc(r.reason)}</td></tr>`).join('')}</table></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="ap" onclick="applyShuffle()">Apply shuffle</button><button class="btn alt" onclick="shuffle()">Cancel</button></div>`;
+  }finally{busy(b,0);}
+}
+async function applyShuffle(){
+  document.querySelectorAll('[data-p]').forEach(s=>S.prop[+s.dataset.p][s.dataset.f]=s.value);
+  if(!confirm('Apply this shuffle and update staff counters?'))return;
+  const b=$('#ap');busy(b,1,'Applying…');
+  try{const n=await run('apiApplyShuffle',S.branch,$('#pl').value,$('#po').value,S.prop);toast(n+' staff updated');await reboot();shuffle();}finally{busy(b,0);}
+}
+
+/* ---------- Generic table editor (add / edit / delete) ---------- */
+const TBL={
+ Staff:{t:'Staff',cols:['EmpID','Name','Group','Counter','WeekOff','Status'],f:['Branch']},
+ Branches:{t:'Branches',cols:['Code','Name','Manager','Active']},
+ Fields:{t:'Daily report fields',cols:['Order','Label','Key','Unit','Category','Active']},
+ Groups:{t:'Counter groups',cols:['Order','Name','Counters','FloorManager','Floor'],f:['Branch']},
+ GroupTargets:{t:'Counter group targets',cols:['Month','Group','WeightTarget'],f:['Branch','Month']},
+ ShowroomTargets:{t:'Showroom targets',cols:['Month','Label','Key','PerDay','PerMonth'],f:['Branch','Month']},
+ StaffTargets:{t:'Staff targets',cols:['Month','EmpID','GoldTarget','SchemeTarget','DiamondTarget'],f:['Branch','Month']},
+ NonConversion:{t:'Non-conversion customers',cols:['DateTime','Customer','Contact','Requirement','Category','AssistedBy','FollowUp'],f:['Branch']},
+ FastMoving:{t:'Fast-moving products',cols:['Month','Counter','Rank','Product'],f:['Branch','Month']},
+ Shuffles:{t:'Shuffle history',cols:['Period','Order','EmpID','Name','Counter','NewWeekOff'],f:['Branch']},
+ Daily:{t:'Daily values (raw)',cols:['Date','Key','Value','Source'],f:['Branch','Month']},
+ Individual:{t:'Staff sales (raw)',cols:['Date','EmpID','Gold','Scheme','Diamond','Source'],f:['Branch','Month']},
+ Attachments:{t:'Attachments log',cols:['Uploaded','Type','FileName','Status'],f:['Branch']}
+};
+const TYPES={Branch:'branch',Group:'group',Counter:'counter',WeekOff:'weekday',NewWeekOff:'weekday',OldWeekOff:'weekday',Status:['Active','Inactive'],FixedCounter:['No','Yes'],Active:['Yes','No'],
+ Category:null,JoinDate:'date',Date:'date',FollowUp:'date',BillDate:'date',Month:'month',Notes:'area',Remarks:'area',Address:'area',DateTime:'datetime-local'};
+async function crud(tab,back){
+  const c=TBL[tab];S.crud={tab,back};V(L);
+  const f={};(c.f||[]).forEach(k=>f[k]=k==='Branch'?S.branch:S.month);
+  const rows=await run('apiList',tab,f);S.crudRows=rows;
+  rows.sort((a,b)=>String(a[c.cols[0]]).localeCompare(String(b[c.cols[0]]),undefined,{numeric:true}));
+  V(`<h2>${c.t}</h2><div class="card"><div class="row"><div><input id="q" placeholder="Search…" oninput="filt()"></div><button class="btn" onclick="edit('${tab}')">＋ Add</button>${back?`<button class="btn alt" onclick="go('${back}')">◀ Back</button>`:''}</div>
+  ${(c.f||[]).includes('Month')?`<div class="hint">Showing ${monthName(S.month)} – change the month at the top.</div>`:''}</div>
+  <div class="card"><div class="tbl"><table id="ct"><tr>${c.cols.map(k=>`<th>${k}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr class="click" onclick="edit('${tab}',${i})">${c.cols.map(k=>`<td>${esc(r[k])}</td>`).join('')}</tr>`).join('')||'<tr><td class="mute">No rows</td></tr>'}</table></div><div class="hint">${rows.length} rows · tap a row to edit or delete</div></div>`);
+}
+function filt(){const q=$('#q').value.toLowerCase();document.querySelectorAll('#ct tr.click').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none');}
+function input(k,v){
+  const t=TYPES[k];v=v==null?'':v;
+  const sel=(opts)=>`<select data-e="${k}"><option value=""></option>${[...new Set(opts.concat(v?[v]:[]))].map(o=>`<option ${String(o)===String(v)?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  if(Array.isArray(t))return sel(t);
+  if(t==='branch')return `<select data-e="${k}">${S.boot.branches.map(b=>`<option value="${esc(b.Code)}" ${b.Code==(v||S.branch)?'selected':''}>${esc(b.Name)}</option>`).join('')}</select>`;
+  if(t==='group')return sel(groups().map(g=>g.Name));
+  if(t==='counter')return sel(counters());
+  if(t==='weekday')return sel(wd());
+  if(t==='area')return `<textarea data-e="${k}">${esc(v)}</textarea>`;
+  if(t==='date'||t==='month'||t==='datetime-local')return `<input type="${t}" data-e="${k}" value="${esc(t==='datetime-local'?String(v).replace(' ','T'):v)}">`;
+  return `<input data-e="${k}" value="${esc(v)}">`;
+}
+function edit(tab,i){
+  const h=S.boot.tabs[tab].filter(k=>k!=='ID');const r=i==null?{}:S.crudRows[i];
+  if(i==null){if(h.includes('Branch'))r.Branch=S.branch;if(h.includes('Month'))r.Month=S.month;}
+  openM(`<h3>${i==null?'Add':'Edit'} – ${TBL[tab].t}</h3><div class="fgrid">${h.map(k=>`<div ${TYPES[k]==='area'?'style="grid-column:1/-1"':''}><label>${k}</label>${input(k,r[k])}</div>`).join('')}</div>
+  ${tab==='Branches'&&i!=null?'<div class="hint">Keep the branch Code the same – your data is linked to it. Name and other details can change freely.</div>':''}
+  <div class="row" style="margin-top:14px"><button class="btn" id="es" onclick="saveEdit('${tab}','${r.ID||''}')">Save</button>${i!=null?`<button class="btn red" onclick="delRow('${tab}','${r.ID}')">Delete</button>`:''}<button class="btn alt" onclick="closeM()">Cancel</button></div>`);
+}
+async function saveEdit(tab,id){
+  const o={ID:id};document.querySelectorAll('[data-e]').forEach(e=>o[e.dataset.e]=e.type==='datetime-local'?e.value.replace('T',' '):e.value.trim());
+  const b=$('#es');busy(b,1,'Saving…');
+  try{await run('apiSave',tab,o);closeM();toast('Saved');if(['Staff','Branches','Fields','Groups'].includes(tab))await reboot();crud(tab,S.crud&&S.crud.back);}finally{busy(b,0);}
+}
+async function delRow(tab,id,after){
+  if(!confirm('Delete this row?'))return;
+  await run('apiDelete',tab,id);closeM();toast('Deleted');
+  if(['Staff','Branches','Fields','Groups'].includes(tab))await reboot();
+  after?after():crud(tab,S.crud&&S.crud.back);
+}
+
+/* ---------- Staff ---------- */
+async function staffV(){
+  const all=staff(true);
+  V(`<h2>Staff</h2><div class="card"><div class="row"><button class="btn" onclick="crud('Staff','staff')">Manage staff (add / edit / delete)</button><button class="btn alt" onclick="crud('Groups','staff')">Counter groups</button></div>
+  <div class="hint">${all.filter(s=>s.Status!=='Inactive').length} active · ${all.filter(s=>s.Status==='Inactive').length} inactive. Mark staff who left as Inactive to keep their history.</div></div>
+  ${groups().map(g=>{const m=all.filter(s=>s.Group===g.Name&&s.Status!=='Inactive');return `<div class="card"><h3>${esc(g.Name)} <span class="mute" style="font-weight:400">· ${m.length} staff${g.FloorManager?' · FM '+esc(g.FloorManager):''}</span></h3><div class="tbl"><table><tr><th>Emp ID</th><th>Name</th><th>Counter</th><th>Week off</th></tr>${m.map(s=>`<tr><td>${esc(s.EmpID)}</td><td>${esc(s.Name)}</td><td>${esc(s.Counter)}</td><td>${esc(s.WeekOff)}</td></tr>`).join('')}</table></div></div>`}).join('')}
+  ${all.filter(s=>s.Status==='Inactive'||!s.Group).length?`<div class="card"><h3>Inactive / no group</h3><table>${all.filter(s=>s.Status==='Inactive'||!s.Group).map(s=>`<tr><td>${esc(s.EmpID)}</td><td>${esc(s.Name)}</td><td class="mute">${esc(s.Notes||s.Status)}</td></tr>`).join('')}</table></div>`:''}`);
+}
+
+/* ---------- Targets ---------- */
+function targets(){
+  V(`<h2>Targets · ${monthName(S.month)}</h2>
+  <div class="card"><h3>Start a new month</h3><div class="hint" style="margin:-4px 0 10px">Copies showroom and counter targets from the last month (if this month has none) and splits each counter target equally across its active staff.</div>
+  <button class="btn" id="gt" onclick="genT()">Generate ${monthName(S.month)} targets</button></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+  <div class="card"><h3>Showroom targets</h3><div class="hint" style="margin:-4px 0 10px">Gold, diamond, silver, ACPL per day; schemes per month.</div><button class="btn alt" onclick="crud('ShowroomTargets','targets')">Edit</button></div>
+  <div class="card"><h3>Counter group targets</h3><div class="hint" style="margin:-4px 0 10px">Monthly weight target for each counter group.</div><button class="btn alt" onclick="crud('GroupTargets','targets')">Edit</button></div>
+  <div class="card"><h3>Staff targets</h3><div class="hint" style="margin:-4px 0 10px">Per person gold, scheme and diamond targets.</div><button class="btn alt" onclick="crud('StaffTargets','targets')">Edit</button></div>
+  <div class="card"><h3>Defaults</h3><div class="hint" style="margin:-4px 0 10px">Scheme ${esc(S.boot.settings.SchemeTargetPerPerson)} · Diamond ${esc(S.boot.settings.DiamondTargetPerPerson)} ct per person.</div><button class="btn alt" onclick="go('more')">Change in Settings</button></div></div>`);
+}
+async function genT(){const b=$('#gt');busy(b,1,'Generating…');try{const n=await run('apiGenerateTargets',S.month,S.branch);toast(n+' staff targets created');}finally{busy(b,0);}}
+
+/* ---------- AI ---------- */
+function ai(){
+  const chips=['Marketing ideas for this weekend','WhatsApp message for wedding season offer','Email to regional office on this month’s sales','Morning briefing message for staff','How can we reach this month’s gold target?','Follow-up message for non-converted customers','Telugu SMS for new collection launch'];
+  V(`<h2>✨ AI Assistant</h2>${S.boot.hasKey?'':`<div class="card" style="background:var(--warnb)">AI needs your free Google Gemini key. <button class="btn sm" onclick="go('more')">Add in Settings</button></div>`}
+  <div class="card"><div class="chat" id="chat">${S.chat.map(m=>bubble(m)).join('')||'<div class="mute">Ask for marketing ideas, emails, WhatsApp messages, staff messages or sales analysis.</div>'}</div>
+  <div class="chips">${chips.map(c=>`<span class="chip" onclick="ask('${c.replace(/'/g,"\\'")}')">${c}</span>`).join('')}</div>
+  <textarea id="aq" placeholder="Type your question…"></textarea>
+  <div class="row" style="margin-top:8px"><label style="flex:1 1 auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ad" checked style="width:auto"> Use my sales data</label><button class="btn alt" onclick="S.chat=[];ai()">Clear</button><button class="btn" id="ab" onclick="ask()">Send</button></div></div>`);
+  const c=$('#chat');c.scrollTop=c.scrollHeight;
+}
+function bubble(m,i){return `<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.text)}${m.role!=='user'?`<div style="margin-top:6px"><button class="btn sm alt" onclick="navigator.clipboard.writeText(this.closest('.msg').firstChild.textContent);toast('Copied')">Copy</button></div>`:''}</div>`;}
+async function ask(q){
+  q=q||$('#aq').value.trim();if(!q)return;
+  S.chat.push({role:'user',text:q});ai();
+  const c=$('#chat');c.insertAdjacentHTML('beforeend','<div class="msg a" id="th"><span class="spin"></span> Thinking…</div>');c.scrollTop=c.scrollHeight;
+  try{const a=await run('apiAI',S.chat,$('#ad').checked,S.month,S.branch);S.chat.push({role:'model',text:a});}
+  catch(e){S.chat.pop();}
+  ai();
+}
+
+/* ---------- Settings ---------- */
+function more(){
+  const s=S.boot.settings,l=S.boot.links;
+  const f=(k,lab,h)=>`<div><label>${lab}</label><input data-s="${k}" value="${esc(s[k]==null?'':s[k])}">${h?`<div class="hint">${h}</div>`:''}</div>`;
+  V(`<h2>Settings</h2>
+  <div class="card"><h3>AI (Google Gemini)</h3><div class="row"><div><label>Gemini API key ${S.boot.hasKey?'<span class="pill ok">saved</span>':'<span class="pill warn">not set</span>'}</label><input type="password" id="gk" placeholder="Paste key from aistudio.google.com"></div><button class="btn" onclick="saveKey()">Save key</button></div>
+  <div class="hint">Free key: open aistudio.google.com/apikey → Create API key → paste here. It is stored only in your Google account.</div></div>
+  <div class="card"><h3>General</h3><div class="fgrid">
+   <div><label>Default branch</label><select data-s="DefaultBranch">${S.boot.branches.map(b=>`<option value="${esc(b.Code)}" ${b.Code==s.DefaultBranch?'selected':''}>${esc(b.Name)}</option>`).join('')}</select></div>
+   ${f('SchemeTargetPerPerson','Scheme target / person (₹)')}${f('DiamondTargetPerPerson','Diamond target / person (ct)')}${f('MonthlyScheme','Monthly scheme note')}${f('PreBooking','Pre booking note')}
+   ${f('ShuffleEveryMonths','Shuffle every (months)')}
+   <div><label>Daily staff target</label><select data-s="DailyTargetMethod"><option value="working" ${s.DailyTargetMethod!=='calendar'?'selected':''}>Month ÷ working days (skip week off)</option><option value="calendar" ${s.DailyTargetMethod==='calendar'?'selected':''}>Month ÷ all days</option></select></div>
+   ${f('AIModel','AI model')}</div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="ss" onclick="saveSet()">Save settings</button></div></div>
+  <div class="card"><h3>Auto-import from Google Drive</h3><div class="row"><span>${S.boot.trigger?'<span class="pill ok">On – every 15 minutes</span>':'<span class="pill warn">Off</span>'}</span><button class="btn alt" onclick="trig(${!S.boot.trigger})">${S.boot.trigger?'Turn off':'Turn on'}</button><a class="btn alt" href="${l.root}" target="_blank">Open app folder</a><a class="btn alt" href="${l.db}" target="_blank">Open database sheet</a></div></div>
+  <div class="card"><h3>Master data – add, edit, delete</h3><div class="row">
+   ${[['Branches','Branches'],['Fields','Daily report fields'],['Groups','Counter groups'],['Staff','Staff'],['ShowroomTargets','Showroom targets'],['GroupTargets','Group targets'],['StaffTargets','Staff targets'],['NonConversion','Non-conversion customers'],['FastMoving','Fast-moving products'],['Shuffles','Shuffle history'],['Daily','Daily values (raw)'],['Individual','Staff sales (raw)'],['Attachments','Attachments log']].map(x=>`<button class="btn alt" onclick="crud('${x[0]}','more')">${x[1]}</button>`).join('')}
+  </div></div>`);
+}
+async function saveSet(){const o={};document.querySelectorAll('[data-s]').forEach(e=>o[e.dataset.s]=e.value.trim());const b=$('#ss');busy(b,1,'Saving…');try{S.boot.settings=await run('apiSaveSettings',o);toast('Settings saved');}finally{busy(b,0);}}
+async function saveKey(){const k=$('#gk').value.trim();if(!k)return toast('Paste the key first',1);await run('apiSetKey',k);S.boot.hasKey=true;toast('AI key saved');more();}
+async function trig(on){await run('apiInstallTrigger',on);S.boot.trigger=on;toast(on?'Auto-import on':'Auto-import off');more();}
+
+init();
+</script>
+<button id="installBtn" style="display:none;position:fixed;bottom:76px;right:16px;background:#C9A24B;color:#fff;border:0;padding:11px 16px;border-radius:22px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:50">⬇ Install app</button>
+<script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-let dp;const b=document.getElementById('install');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.style.display='block';});
-b.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.style.display='none';};
-window.addEventListener('appinstalled',()=>b.style.display='none');
+let _dp;const _ib=document.getElementById('installBtn');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dp=e;_ib.style.display='block';});
+_ib.onclick=async()=>{if(!_dp)return;_dp.prompt();await _dp.userChoice;_dp=null;_ib.style.display='none';};
+addEventListener('appinstalled',()=>_ib.style.display='none');
 </script>
 </body>
 </html>
