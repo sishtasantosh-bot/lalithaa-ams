@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lalithaa Sales Desk</title>
+<meta name="theme-color" content="#2F6F62">
+<meta name="description" content="Showroom sales, staff targets, reports and AI – Lalithaa Jewellery Mart">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+html,body{margin:0;height:100%;background:#F6F8F7;font-family:"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}
+#app.on{opacity:1}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#2F6F62;text-align:center;padding:20px}
+#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(47,111,98,.25)}
+#splash h1{margin:0;font-size:20px}#splash h1 span{color:#C9A24B}
+.dot{width:26px;height:26px;border:3px solid #DCEFEA;border-top-color:#3E8C7C;border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#help{display:none;font-size:14px;color:#4F625D;max-width:340px}
+#help a{display:inline-block;margin-top:10px;background:#3E8C7C;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+#install{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#C9A24B;color:#fff;border:0;padding:12px 18px;border-radius:24px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><h1>Lalithaa <span>Sales Desk</span></h1><div class="dot"></div>
+<div id="help">Taking long? You may need to sign in to Google first.<br><a id="signin" target="_blank" rel="noopener">Sign in &amp; open</a><br><small>After signing in, come back and reopen the app.</small></div></div>
+<iframe id="app" title="Lalithaa Sales Desk" allow="clipboard-write"></iframe>
+<button id="install">⬇ Install Sales Desk</button>
+<script>
+const APP_URL='https://script.google.com/macros/s/AKfycbx3fe2h0shlVi427vnlEkZSJ1F_tVB2Dra6Ob92wgBK_VZyn3Mw2sHI_5xJqqeCWkKO/exec';
+const f=document.getElementById('app');
+document.getElementById('signin').href=APP_URL;
+f.onload=()=>{f.classList.add('on');document.getElementById('splash').style.display='none';};
+f.src=APP_URL;
+setTimeout(()=>{if(!f.classList.contains('on'))document.getElementById('help').style.display='block';},15000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let dp;const b=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.style.display='block';});
+b.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.style.display='none';};
+window.addEventListener('appinstalled',()=>b.style.display='none');
+</script>
+</body>
+</html>
