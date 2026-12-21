@@ -1,0 +1,2 @@
+{"name":"Chamber of Echoes","short_name":"Echoes","description":"A 3D puzzle adventure through an ancient mechanical temple.","start_url":"./","scope":"./","display":"fullscreen","orientation":"any","background_color":"#0c0906","theme_color":"#120d08",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
